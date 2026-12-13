@@ -75,8 +75,8 @@ STRUCTURED = ChatPromptTemplate.from_messages(
             "system",
             ROLE
             + "\n\nAnswer only from the context and reply with a single JSON object:\n"
-            '{"answer": "<the answer>", "evidence": "<short quote from the context>", '
-            '"confidence": "high|medium|low"}\n\nContext:\n{context}',
+            '{{"answer": "<the answer>", "evidence": "<short quote from the context>", '
+            '"confidence": "high|medium|low"}}\n\nContext:\n{context}',
         ),
         ("human", "{question}"),
     ]

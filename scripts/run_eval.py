@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -45,13 +46,23 @@ def _finish(stage: str, rows: list[dict]) -> None:
 
 
 # --------------------------------------------------------------------------- #
+RETRIEVERS = ("vector", "bm25", "hybrid")
+
+
 def stage_retrieval(only: str | None = None) -> None:
-    """Chunk-size study and k sweep, measured on retrieval alone."""
+    """Chunk-size study and k sweep, measured on retrieval alone.
+
+    ``RAG_RETRIEVERS=bm25`` restricts the study to lexical retrieval, which needs
+    no embedding calls: the free tier's embedding quota cannot cover four full
+    indexes in one day, and the lexical arm is the one that shows the chunk-size
+    effect most clearly on this corpus.
+    """
+    kinds = tuple(os.getenv("RAG_RETRIEVERS", ",".join(RETRIEVERS)).split(","))
     for size in CHUNK_SIZES:
         if only and only != f"chunk{size}":
             continue
-        assets = load_assets(chunk_size=size, chunk_overlap=size // 5)
-        for kind in ("vector", "bm25", "hybrid"):
+        assets = load_assets(chunk_size=size, chunk_overlap=size // 5, embed=any(k != "bm25" for k in kinds))
+        for kind in kinds:
             retriever = create_retriever(kind, assets.chunks, assets.store, k=10)
             rows = []
             for q in QUESTIONS:
@@ -109,13 +120,19 @@ SCORE_LIMIT = int(__import__("os").getenv("RAG_SCORE_LIMIT", "1000"))
 
 
 def _score_and_store(stage: str, rows: list[dict]) -> None:
-    """Score a bounded number of rows: the judge is the scarce resource."""
-    rows = rows[:SCORE_LIMIT]
-    print(f"scoring {len(rows)} answers with Ragas ...")
-    scored = ev.score_answers(rows, concurrency=1)
-    for row, extra in zip(rows, scored):
+    """Store every row; score the first SCORE_LIMIT, because the judge is the
+    scarce resource. Retrieval metrics still cover the whole question set."""
+    to_score = rows[:SCORE_LIMIT]
+    print(f"scoring {len(to_score)} of {len(rows)} answers with Ragas ...")
+    scored = ev.score_answers(to_score, concurrency=1)
+    for row in rows:
+        row.setdefault("faithfulness", None)
+        row.setdefault("context_recall", None)
+    for row, extra in zip(to_score, scored):
         row.update(extra)
+    for row in rows:
         ev.append_row(stage, row)
+    for row in to_score:
         print(f"  {row['config']} {row['question_id']} faithfulness={row.get('faithfulness')} recall={row.get('context_recall')}")
 
 
@@ -154,7 +171,7 @@ def stage_prompts(only: str | None = None) -> None:
     _score_and_store("prompts", rows)
 
 
-def stage_rerank() -> None:
+def stage_rerank(only: str | None = None) -> None:
     assets = load_assets()
     from rag.models import get_llm
 
@@ -162,10 +179,13 @@ def stage_rerank() -> None:
     subset = QUESTIONS[:6]
     if only is None:
         ev.reset("rerank")
-    plain = build_basic_graph(llm, assets.store, k=3, chunks=assets.chunks)
-    rows = _answer_rows(assets, plain, subset, "rerank_off", "rerank")
-    reranked = build_optimized_graph(llm, assets.store, k=3, candidates=5, chunks=assets.chunks)
-    rows.extend(_answer_rows(assets, reranked, subset, "rerank_on", "rerank"))
+    rows: list[dict] = []
+    if only in (None, "off"):
+        plain = build_basic_graph(llm, assets.store, k=3, chunks=assets.chunks)
+        rows.extend(_answer_rows(assets, plain, subset, "rerank_off", "rerank"))
+    if only in (None, "on"):
+        reranked = build_optimized_graph(llm, assets.store, k=3, candidates=5, chunks=assets.chunks)
+        rows.extend(_answer_rows(assets, reranked, subset, "rerank_on", "rerank"))
     _score_and_store("rerank", rows)
 
 

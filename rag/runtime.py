@@ -23,11 +23,23 @@ class Assets:
     chunk_overlap: int
 
 
-def load_assets(chunk_size: int | None = None, chunk_overlap: int | None = None, rebuild: bool = False) -> Assets:
+def load_assets(
+    chunk_size: int | None = None,
+    chunk_overlap: int | None = None,
+    rebuild: bool = False,
+    embed: bool = True,
+) -> Assets:
+    """Load corpus, chunks and index.
+
+    ``embed=False`` skips the vector store entirely, for measurements that only
+    need lexical retrieval and must not spend embedding quota.
+    """
     chunk_size = chunk_size or settings.chunk_size
     chunk_overlap = chunk_overlap if chunk_overlap is not None else settings.chunk_overlap
     documents = get_documents()
     chunks = chunk_documents(documents, chunk_size=chunk_size, chunk_overlap=chunk_overlap)
+    if not embed:
+        return Assets(documents, chunks, None, None, chunk_size, chunk_overlap)  # type: ignore[arg-type]
     embeddings = get_embeddings()
     path = Path(INDEX_DIR) / f"cs{chunk_size}_ov{chunk_overlap}"
     if path.exists() and not rebuild:

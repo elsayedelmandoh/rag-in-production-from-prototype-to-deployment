@@ -1,22 +1,95 @@
 # Operational GenAI: From Pilot to Production
 
-A working repository for moving a retrieval-augmented generation pipeline out of the prototype stage: the research notebooks that build the pieces one at a time, the package they feed, and the reference material behind the choices.
+A retrieval-augmented generation pipeline over manufacturer safety data sheets, with
+the retrieval, prompt, guardrail and evaluation choices measured rather than asserted.
 
-## What is here
+It answers questions about ten STYRON polystyrene safety data sheets (SDS), and every
+answer lists the section it came from.
+
+```
+Q: What is the relative density of STYRON 486M?
+
+The relative density (water = 1) of STYRON(TM) 486M Natural Polystyrene is
+1.04 - 1.06 (Literature).
+
+Sources: STYRON(TM) 486M Natural Polystyrene | Section 9: Physical and Chemical Properties
+```
+
+## Quick start
+
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+
+cp .env.example .env          # then put a Gemini API key in it (free tier is enough)
+
+python scripts/fetch_corpus.py     # download the corpus + manifest
+python -m rag.cli build-index      # parse 160 sections, embed, index 282 chunks
+python -m rag.cli ask "What PPE is required when handling STYRON 486M?"
+
+python app.py                      # web UI on http://127.0.0.1:8000
+```
+
+`python -m rag.cli ask` also takes `--retriever vector|bm25|hybrid`, `--guard`,
+`--rerank` and `--json`.
+
+## What is measured
+
+| Question | Answer | Where |
+| --- | --- | --- |
+| Does retrieval find the right product and section? | Vector and hybrid: recall@3 1.00, MRR 0.96. BM25: recall@3 0.77 | `docs/results.md` 1 |
+| Does a product header in the chunk matter? | Without it, the gold section sat at rank 60 of 282 and answers scored 0.00 faithfulness; with it, rank 1 and 1.00 | `docs/results.md` 2 |
+| Which chunk size? | BM25 recall@1 rises 0.46 to 0.62 from 500 to 2000 characters | `docs/results.md` 3 |
+| Are answers grounded? | Ragas faithfulness 1.00, context recall 1.00 (vector and hybrid) | `docs/results.md` 4 |
+| Do the four prompt strategies differ? | Not on faithfulness with correct retrieval; they differ on refusal behaviour | `docs/results.md` 5 |
+| Is LLM re-ranking worth it? | One ordering fix for five extra model calls per question | `docs/results.md` 6 |
+| Does the guard work? | 10/10 on the battery, 565 ms mean | `docs/results.md` 7 |
+| What does a question cost? | 3.5 s basic, 11.9 s guarded, cache off | `docs/results.md` 9 |
+
+Every number is produced by `scripts/run_eval.py` from `artifacts/results/` and drawn
+by `scripts/make_figures.py`. Nothing is typed into the docs by hand.
+
+## Layout
 
 | Path | What it is |
 | --- | --- |
-| `research/` | Six notebooks that build the pipeline up: `00-setup`, `01-understanding-rag-components`, `02-guardrails`, `03-prompt-engineering`, `04-context-engineering`, `05-automated-testing-with-ragas` |
-| `src/` | The package the notebooks feed: `config/`, `utils/` and `__init__.py` |
-| `docs/` | `16-types-of-rag.png`, a LangChain cheat sheet PDF, `notes.md` and `resources.md` |
-| `prod-rag` | Submodule link to the production side; its files are not stored in this repository |
-| `.gitignore` | Ignores for the project |
+| `rag/` | The pipeline: loader, models, guardrails, vectorstore, graphs, evaluation, CLI |
+| `app.py` | Web UI over the same graph (standard library, no extra dependencies) |
+| `scripts/` | Corpus fetch, evaluation stages, figures, latency, test-set verification |
+| `eval/testset.json` | 13 questions with reference answers checked against the corpus |
+| `research/` | The six notebooks the pipeline was built from |
+| `docs/` | `architecture.md`, `corpus.md`, `results.md`, `notebooks-vs-code.md`, `figures/` |
 
-## Reading order
+## Reproducing the evaluation
 
-Start with `research/00-setup.ipynb` and go in order. The notebooks are the research trail: components, guardrails, prompt engineering, context engineering, and finally automated testing with Ragas, which is where the quality of an answer stops being a judgement call.
+```bash
+python scripts/verify_testset.py                       # every reference backed by the corpus
+python scripts/run_eval.py retrieval                   # chunk sizes, k sweep
+python scripts/run_eval.py retrievers                  # vector vs BM25 vs hybrid
+python scripts/run_eval.py prompts                     # four prompt strategies
+python scripts/run_eval.py rerank                      # with and without re-ranking
+python scripts/run_eval.py guard                       # safety battery
+python scripts/run_eval.py behaviour                   # unsafe and out-of-scope questions
+python scripts/run_eval.py summary                     # aggregate into summary.json
+python scripts/make_figures.py                         # docs/figures/*.png
+python scripts/measure_latency.py                      # cache-off timings
+```
 
-There is no single entry point and no requirements file at the root yet, so each notebook carries its own setup.
+Responses and judge scores are cached under `artifacts/cache/`, so a re-run costs
+almost nothing. Stages take `--only <config>` to run one configuration at a time.
+
+## Known limits
+
+- The evaluation set is 13 questions. It catches regressions; it is not a benchmark.
+- The corpus is ten near-identical sheets from one product family, which is why
+  product identity is the hard part of retrieval here.
+- Generation and embeddings use the Gemini free tier, which paces the runs. A local
+  Ollama setup would remove that constraint and change nothing else in the pipeline.
+- `rag/guardrails.py` re-implements the Llama Guard 3 protocol on Gemini; it is not
+  the Llama Guard model.
+- Chainlit was the intended UI and does not import with current
+  `chainlit`/`traceloop`/`opentelemetry-sdk` versions, so `app.py` ships
+  dependency-free instead.
 
 ## Author
 

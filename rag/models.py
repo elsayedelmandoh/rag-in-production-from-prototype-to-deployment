@@ -322,6 +322,10 @@ def invoke_text(llm, prompt, cache: bool = True) -> str:
     interrupted evaluation resumable instead of paying for the same tokens twice.
     """
     global _llm_cache
+    import os
+
+    if os.getenv("RAG_NO_LLM_CACHE"):
+        cache = False  # latency measurements must not hit the response cache
     if not cache:
         return message_text(llm.invoke(prompt))
     if _llm_cache is None:
