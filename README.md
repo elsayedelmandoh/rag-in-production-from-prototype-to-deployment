@@ -33,6 +33,14 @@ python app.py                      # web UI on http://127.0.0.1:8000
 `python -m rag.cli ask` also takes `--retriever vector|bm25|hybrid`, `--guard`,
 `--rerank` and `--json`.
 
+## Demo
+
+`docs/demo/rag-demo.mp4` is a 14-second capture of three questions answered by the
+running pipeline, with the sources and the per-stage timings from that run. The same
+output as text: `docs/demo/rag-demo-transcript.txt`. Regenerate it with
+`python scripts/make_demo_video.py` (it asks the questions for real and renders what
+came back).
+
 ## What is measured
 
 | Question | Answer | Where |
@@ -58,7 +66,7 @@ by `scripts/make_figures.py`. Nothing is typed into the docs by hand.
 | `scripts/` | Corpus fetch, evaluation stages, figures, latency, test-set verification |
 | `eval/testset.json` | 13 questions with reference answers checked against the corpus |
 | `research/` | The six notebooks the pipeline was built from |
-| `docs/` | `architecture.md`, `corpus.md`, `results.md`, `notebooks-vs-code.md`, `figures/` |
+| `docs/` | `architecture.md`, `corpus.md`, `results.md`, `notebooks-vs-code.md`, `figures/`, `demo/` |
 
 ## Reproducing the evaluation
 

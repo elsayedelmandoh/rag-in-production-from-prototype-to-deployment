@@ -59,6 +59,37 @@ PAGE = """<!doctype html>
   <div class="meta" id="meta"></div>
 </main>
 <script>
+const DEMO = [
+  "What is the relative density of STYRON 486M?",
+  "What should be done if molten STYRON 486M contacts the skin?",
+  "Above what temperature should STYRON 6300 be avoided?"
+];
+async function ask(question) {
+  document.getElementById('q').value = question;
+  document.getElementById('answer').textContent = 'Retrieving and answering...';
+  document.getElementById('sources').textContent = '';
+  document.getElementById('meta').textContent = '';
+  const response = await fetch('/api/ask', {method: 'POST', headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({question})});
+  const data = await response.json();
+  document.getElementById('answer').textContent = data.answer || '(no answer)';
+  document.getElementById('sources').textContent = (data.sources || [])
+    .map(s => `- ${s.product} | Section ${s.section}: ${s.section_title}`).join('\n');
+  const timings = Object.entries(data.timings || {}).map(([k, v]) => `${k.replace('_ms','')} ${Math.round(v)}ms`).join(' · ');
+  document.getElementById('meta').textContent = `${timings} · total ${data.total_ms}ms`;
+}
+const params = new URLSearchParams(location.search);
+if (params.get('q')) {
+  ask(params.get('q'));
+}
+if (params.get('demo')) {
+  (async () => {
+    for (const question of DEMO) {
+      await ask(question);
+      await new Promise(resolve => setTimeout(resolve, 2500));
+    }
+  })();
+}
 const form = document.getElementById('f');
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
@@ -102,7 +133,8 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self) -> None:  # noqa: N802 - http.server naming
-        if self.path in ("/", "/index.html"):
+        path = self.path.split("?", 1)[0]
+        if path in ("/", "/index.html"):
             self._send(200, PAGE.replace("__CORPUS__", Handler.corpus_note).encode(), "text/html; charset=utf-8")
         else:
             self._send(404, b"not found", "text/plain")
