@@ -1,0 +1,32 @@
+$ python app.py   # SDS assistant over 10 safety data sheets
+
+Q: What is the relative density of STYRON 486M?
+Based on the provided context, the relative density (water = 1) of STYRON™ 486M Natural
+Polystyrene is 1.04 - 1.06 (Literature).
+
+  source: STYRON™ 486M Natural Polystyrene | Section 9: Physical and Chemical Properties
+  source: STYRON™ 486M Natural Polystyrene | Section 1: Identification
+  source: STYRON™ 486M Natural Polystyrene | Section 9: Physical and Chemical Properties
+  guard_input 1432 ms · retrieve 1 ms · generate 2125 ms · guard_output 3371 ms
+
+Q: What should be done if molten STYRON 486M contacts the skin?
+If molten STYRON 486M comes in contact with the skin:
+* Do not apply ice.
+* Cool under ice water or a running stream of water.
+* DO NOT attempt to remove the material from the skin, as removal could result in severe tissue
+damage.
+* Seek medical attention immediately.
+
+  source: STYRON™ 486M Natural Polystyrene | Section 4: First Aid Measures
+  source: STYRON™ 438 Natural Polystyrene | Section 4: First Aid Measures
+  source: STYRON™ 685D Clear Polystyrene | Section 4: First Aid Measures
+  guard_input 2628 ms · retrieve 2 ms · generate 3190 ms · guard_output 3152 ms
+
+Q: Above what temperature should STYRON 6300 be avoided?
+Based on the provided context, you should avoid temperatures above 245 °C for STYRON™ 6300.
+
+  source: STYRON™ 6300 Ignition Resistant Polystyrene | Section 10: Stability and Reactivity
+  source: STYRON™ 6300 Ignition Resistant Polystyrene | Section 1: Identification
+  source: STYRON™ 685D Clear Polystyrene | Section 10: Stability and Reactivity
+  guard_input 2545 ms · retrieve 1 ms · generate 3078 ms · guard_output 3142 ms
+
