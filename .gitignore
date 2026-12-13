@@ -210,3 +210,6 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
+
+# Run outputs: indexes, caches, result rows and figures are rebuilt by the scripts
+artifacts/

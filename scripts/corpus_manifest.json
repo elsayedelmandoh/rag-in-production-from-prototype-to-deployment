@@ -1,0 +1,76 @@
+{
+  "source": "th.dow.com (The Dow Chemical Company public document server)",
+  "note": "Ten STYRON polystyrene safety data sheets, English edition. Downloaded by scripts/fetch_corpus.py.",
+  "documents": [
+    {
+      "filename": "921-00001-01-gpps-styron-656d-clear-polystyrene-msds.pdf",
+      "product": "STYRON 656D",
+      "url": "https://th.dow.com/content/dam/corp/documents/sgc-styron/921-00001-01-gpps-styron-656d-clear-polystyrene-msds.pdf",
+      "bytes": 203887,
+      "sha256": "929c69dd685ea2990d6cbbb5309b1c5093e1ecf2e4dfa8055a931c6e34e7cec1"
+    },
+    {
+      "filename": "921-00002-01-gpps-styron-685d-clear-polystyrene-msds.pdf",
+      "product": "STYRON 685D",
+      "url": "https://th.dow.com/content/dam/corp/documents/sgc-styron/921-00002-01-gpps-styron-685d-clear-polystyrene-msds.pdf",
+      "bytes": 200104,
+      "sha256": "c53e6073554e560358ded6804490175525a59692bfd65eaaca076dd5b9e624d8"
+    },
+    {
+      "filename": "921-00003-01-gpps-xq-82323-00-msds.pdf",
+      "product": "STYRON XQ-82323.00",
+      "url": "https://th.dow.com/content/dam/corp/documents/sgc-styron/921-00003-01-gpps-xq-82323-00-msds.pdf",
+      "bytes": 204191,
+      "sha256": "e21770dd685c1e80bb5b790039642e1be6ad6984fc3177666ee3c2556412bab8"
+    },
+    {
+      "filename": "921-00007-01-hips-styron-438-natural-polystyrene-msds.pdf",
+      "product": "STYRON 438",
+      "url": "https://th.dow.com/content/dam/corp/documents/sgc-styron/921-00007-01-hips-styron-438-natural-polystyrene-msds.pdf",
+      "bytes": 204396,
+      "sha256": "f3ebef0b33d0f28dc29e637a9a1271f83462fe41c558ae3b2061ca4504cee67c"
+    },
+    {
+      "filename": "921-00008-01-hips-styron-486m-natural-polystyrene-msds.pdf",
+      "product": "STYRON 486M",
+      "url": "https://th.dow.com/content/dam/corp/documents/sgc-styron/921-00008-01-hips-styron-486m-natural-polystyrene-msds.pdf",
+      "bytes": 210708,
+      "sha256": "11a2757c1e69f27cd2011d744c4413b38b5b177f2a89a74326bf32e5b1ef025c"
+    },
+    {
+      "filename": "921-00009-01-hips-styron-a-tech-1180-natural-polystyrene-msds.pdf",
+      "product": "STYRON A-TECH 1180",
+      "url": "https://th.dow.com/content/dam/corp/documents/sgc-styron/921-00009-01-hips-styron-a-tech-1180-natural-polystyrene-msds.pdf",
+      "bytes": 200978,
+      "sha256": "576950c2ae3eda1148002d72d0b7894fe9b4a69b9b443c9160984eb2f726e510"
+    },
+    {
+      "filename": "921-00010-01-hips-styron-a-tech-1175-natural-polystyrene-msds.pdf",
+      "product": "STYRON A-TECH 1175",
+      "url": "https://th.dow.com/content/dam/corp/documents/sgc-styron/921-00010-01-hips-styron-a-tech-1175-natural-polystyrene-msds.pdf",
+      "bytes": 204790,
+      "sha256": "36d97af2055b7725d8b81d6cf1c44c93109dae11eb9c2bb10b4bb4c121b6dfb2"
+    },
+    {
+      "filename": "921-00011-01-hips-xq-83180-msds.pdf",
+      "product": "STYRON XQ-83180",
+      "url": "https://th.dow.com/content/dam/corp/documents/sgc-styron/921-00011-01-hips-xq-83180-msds.pdf",
+      "bytes": 108203,
+      "sha256": "b484000e0b7fa663fdf6e6819f9f641dfce442a484147990106b3778bef06db4"
+    },
+    {
+      "filename": "921-00017-01-irps-styron-6300-ignition-resistant-polystyrene-natural-msds.pdf",
+      "product": "STYRON 6300",
+      "url": "https://th.dow.com/content/dam/corp/documents/sgc-styron/921-00017-01-irps-styron-6300-ignition-resistant-polystyrene-natural-msds.pdf",
+      "bytes": 335889,
+      "sha256": "0033d7a09e9f2bfa7e07f69a81319af38e43bed6d6a59a732d296ad95e8e9036"
+    },
+    {
+      "filename": "921-00018-01-irps-xq-81900-00-experimental-ignition-resistant-polystyrene-black-msds.pdf",
+      "product": "STYRON XQ-81900.00",
+      "url": "https://th.dow.com/content/dam/corp/documents/sgc-styron/921-00018-01-irps-xq-81900-00-experimental-ignition-resistant-polystyrene-black-msds.pdf",
+      "bytes": 243630,
+      "sha256": "7bf8d5b7f1d7ecdfc894f3125a8c687f6db6c71db532bf9219bcd75b141b0d72"
+    }
+  ]
+}
