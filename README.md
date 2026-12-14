@@ -15,6 +15,10 @@ The relative density (water = 1) of STYRON(TM) 486M Natural Polystyrene is
 Sources: STYRON(TM) 486M Natural Polystyrene | Section 9: Physical and Chemical Properties
 ```
 
+## Demo
+
+Also on YouTube: [rag-in-production - grounded answers with sources](https://youtu.be/AJEN4oLSUgo).
+
 ## Quick start
 
 ```bash
