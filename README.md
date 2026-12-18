@@ -90,6 +90,8 @@ python scripts/measure_latency.py                      # cache-off timings
 Responses and judge scores are cached under `artifacts/cache/`, so a re-run costs
 almost nothing. Stages take `--only <config>` to run one configuration at a time.
 
+Kaggle notebook: https://www.kaggle.com/code/elsayedelmandoh/sds-rag-retrieval-bm25-vs-tfidf-product-headers - BM25 and TF-IDF retrieval over the ten SDS documents with and without product headers, scored on the 13-question evaluation set, run on Kaggle.
+
 ## Known limits
 
 - The evaluation set is 13 questions. It catches regressions; it is not a benchmark.
