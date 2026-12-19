@@ -1,7 +1,5 @@
 # Operational GenAI: From Pilot to Production
 
-Weights & Biases: [sds-rag-retrieval-bm25-vs-tfidf-product-headers](https://forge.coreweave.com/wandb/elsayedelmandoh7/sds-rag-retrieval-bm25-vs-tfidf-product-headers) - the logged run.
-
 A retrieval-augmented generation pipeline over manufacturer safety data sheets, with
 the retrieval, prompt, guardrail and evaluation choices measured rather than asserted.
 
@@ -93,6 +91,8 @@ Responses and judge scores are cached under `artifacts/cache/`, so a re-run cost
 almost nothing. Stages take `--only <config>` to run one configuration at a time.
 
 Kaggle notebook: https://www.kaggle.com/code/elsayedelmandoh/sds-rag-retrieval-bm25-vs-tfidf-product-headers - BM25 and TF-IDF retrieval over the ten SDS documents with and without product headers, scored on the 13-question evaluation set, run on Kaggle.
+
+Weights & Biases: [sds-rag-retrieval-bm25-vs-tfidf-product-headers](https://forge.coreweave.com/wandb/elsayedelmandoh7/sds-rag-retrieval-bm25-vs-tfidf-product-headers) - the logged run.
 
 ## Known limits
 
