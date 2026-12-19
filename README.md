@@ -1,5 +1,7 @@
 # Operational GenAI: From Pilot to Production
 
+Weights & Biases: [sds-rag-retrieval-bm25-vs-tfidf-product-headers](https://forge.coreweave.com/wandb/elsayedelmandoh7/sds-rag-retrieval-bm25-vs-tfidf-product-headers) - the logged run.
+
 A retrieval-augmented generation pipeline over manufacturer safety data sheets, with
 the retrieval, prompt, guardrail and evaluation choices measured rather than asserted.
 
